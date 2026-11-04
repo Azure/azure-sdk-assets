@@ -5,7 +5,7 @@
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -14,8 +14,8 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:12 GMT",
-        "ETag": "\"11638502163322566584\"",
+        "Date": "Wed, 04 Nov 2026 23:03:51 GMT",
+        "ETag": "\"11639294232610450526\"",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -24,19 +24,19 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "983fc353-a731-4404-9dab-54e625d0edf1",
+        "x-ms-correlation-request-id": "b3fc3780-1f55-42c7-baf5-c3815fc2beac",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
         "id": "syntheticscorecard",
-        "experimentationGroup": "cstprodmsit",
-        "versionId": "11638502163322566584",
-        "createdOn": "2024-05-02T03:12:12+00:00",
+        "experimentationGroup": "corescenarios",
+        "versionId": "11639294232610450526",
+        "createdOn": "2026-11-04T21:07:41+00:00",
         "dataSourceId": "SyntheticBlob",
         "aggregationLevels": [
           {
-            "id": "EventId",
-            "definition": "syntheticscorecardNamespace.eventId"
+            "id": "ImpressionId",
+            "definition": "syntheticscorecardNamespace.impression_id"
           },
           {
             "id": "ClientId",
@@ -48,16 +48,54 @@
           "assignmentContextColumn": "syntheticscorecardNamespace.assignmentContext"
         },
         "metrics": {
+          "EngagementMetric": {
+            "successDirection": "notSure",
+            "computationType": "metric",
+            "id": "EngagementMetric",
+            "displayName": "Simple average of events",
+            "description": "Event Count",
+            "definition": "STAVG(COUNT<ClientId>(eventId))",
+            "categories": [
+              "Hypothesis"
+            ],
+            "levels": [
+              "ClientId"
+            ]
+          },
+          "AvgAlways": {
+            "successDirection": "maximize",
+            "computationType": "metric",
+            "id": "AvgAlways",
+            "displayName": "AvgAlways",
+            "description": "AvgAlways",
+            "definition": "STPEWAVG(SUM<ImpressionId>(AlwaysOne), SUM<ImpressionId>(AlwaysTwo))",
+            "categories": [],
+            "levels": [
+              "ImpressionId"
+            ]
+          },
+          "AvgAlwaysOne": {
+            "successDirection": "notSure",
+            "computationType": "metric",
+            "id": "AvgAlwaysOne",
+            "displayName": "AvgAlwaysOne",
+            "description": "AvgAlwaysOne",
+            "definition": "STAVG(SUM<ImpressionId>(AlwaysOne))",
+            "categories": [],
+            "levels": [
+              "ImpressionId"
+            ]
+          },
           "QCNT": {
             "successDirection": null,
             "computationType": "metric",
             "id": "QCNT",
             "displayName": null,
             "description": null,
-            "definition": "STAVG(QCNT_EventId)",
+            "definition": "STAVG(QCNT_ImpressionId)",
             "categories": [],
             "levels": [
-              "EventId",
+              "ImpressionId",
               "ClientId"
             ]
           },
@@ -67,10 +105,10 @@
             "id": "MinQueryDate",
             "displayName": null,
             "description": null,
-            "definition": "STMIN(MinQueryDate_EventId)",
+            "definition": "STMIN(MinQueryDate_ImpressionId)",
             "categories": [],
             "levels": [
-              "EventId",
+              "ImpressionId",
               "ClientId"
             ]
           },
@@ -80,10 +118,10 @@
             "id": "MaxQueryDate",
             "displayName": null,
             "description": null,
-            "definition": "STMAX(MaxQueryDate_EventId)",
+            "definition": "STMAX(MaxQueryDate_ImpressionId)",
             "categories": [],
             "levels": [
-              "EventId",
+              "ImpressionId",
               "ClientId"
             ]
           },
@@ -93,10 +131,10 @@
             "id": "MinQueryTime",
             "displayName": null,
             "description": null,
-            "definition": "STMIN(MinQueryTime_EventId)",
+            "definition": "STMIN(MinQueryTime_ImpressionId)",
             "categories": [],
             "levels": [
-              "EventId",
+              "ImpressionId",
               "ClientId"
             ]
           },
@@ -106,10 +144,10 @@
             "id": "MaxQueryTime",
             "displayName": null,
             "description": null,
-            "definition": "STMAX(MaxQueryTime_EventId)",
+            "definition": "STMAX(MaxQueryTime_ImpressionId)",
             "categories": [],
             "levels": [
-              "EventId",
+              "ImpressionId",
               "ClientId"
             ]
           },
@@ -120,19 +158,31 @@
             "displayName": "Event Count",
             "description": "Event Count",
             "definition": "STAVG(COUNT<ClientId>(eventId))",
-            "categories": [
-              "MetricWizard"
-            ],
+            "categories": [],
             "levels": [
               "ClientId"
             ]
           }
         },
         "columns": {
+          "AlwaysTwo": {
+            "type": "int",
+            "id": "AlwaysTwo",
+            "definition": "2",
+            "level": "Base",
+            "computationType": "column"
+          },
+          "AlwaysOne": {
+            "type": "int",
+            "id": "AlwaysOne",
+            "definition": "1",
+            "level": "Base",
+            "computationType": "column"
+          },
           "IG": {
             "type": "string",
             "id": "IG",
-            "definition": "syntheticscorecardNamespace.eventId",
+            "definition": "syntheticscorecardNamespace.impression_id",
             "level": "Base",
             "computationType": "column"
           },
@@ -157,39 +207,39 @@
             "level": "Base",
             "computationType": "column"
           },
-          "QCNT_EventId": {
+          "QCNT_ImpressionId": {
             "type": "long",
-            "id": "QCNT_EventId",
+            "id": "QCNT_ImpressionId",
             "definition": "SUM(QCNT)",
-            "level": "EventId",
+            "level": "ImpressionId",
             "computationType": "column"
           },
-          "MinQueryDate_EventId": {
+          "MinQueryDate_ImpressionId": {
             "type": "string",
-            "id": "MinQueryDate_EventId",
+            "id": "MinQueryDate_ImpressionId",
             "definition": "MIN(MinQueryDate)",
-            "level": "EventId",
+            "level": "ImpressionId",
             "computationType": "column"
           },
-          "MaxQueryDate_EventId": {
+          "MaxQueryDate_ImpressionId": {
             "type": "string",
-            "id": "MaxQueryDate_EventId",
+            "id": "MaxQueryDate_ImpressionId",
             "definition": "MAX(MaxQueryDate)",
-            "level": "EventId",
+            "level": "ImpressionId",
             "computationType": "column"
           },
-          "MinQueryTime_EventId": {
+          "MinQueryTime_ImpressionId": {
             "type": "string",
-            "id": "MinQueryTime_EventId",
+            "id": "MinQueryTime_ImpressionId",
             "definition": "MIN(MinQueryTime)",
-            "level": "EventId",
+            "level": "ImpressionId",
             "computationType": "column"
           },
-          "MaxQueryTime_EventId": {
+          "MaxQueryTime_ImpressionId": {
             "type": "string",
-            "id": "MaxQueryTime_EventId",
+            "id": "MaxQueryTime_ImpressionId",
             "definition": "MAX(MaxQueryTime)",
-            "level": "EventId",
+            "level": "ImpressionId",
             "computationType": "column"
           },
           "FLIGHT": {
@@ -257,6 +307,137 @@
           }
         },
         "scorecardLayouts": {
+          "TestScorecardLayout-20260311210256": {
+            "id": "TestScorecardLayout-20260311210256",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260311210256.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "Batching": {
+            "id": "Batching",
+            "settings": [
+              {
+                "id": "syntheticscorecard.Batching.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": [
+                      "AvgAlways",
+                      "AvgAlwaysOne",
+                      "EventCount"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Blueshift": {
+            "id": "Blueshift",
+            "settings": [
+              {
+                "id": "syntheticscorecard.Blueshift.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": [
+                      "EventCount"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Cosmos": {
+            "id": "Cosmos",
+            "settings": [
+              {
+                "id": "syntheticscorecard.Cosmos.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": [
+                      "EngagementMetric",
+                      "AvgAlways",
+                      "AvgAlwaysOne",
+                      "EventCount"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "Default": {
             "id": "Default",
             "settings": [
@@ -276,12 +457,1456 @@
             "tabs": [
               {
                 "name": "Sanitized",
+                "displayName": "Main_Metrics",
                 "groups": [
                   {
                     "name": "Sanitized",
+                    "displayName": "Key Metrics",
                     "metrics": [
+                      "AvgAlways",
+                      "AvgAlwaysOne",
                       "EventCount"
                     ]
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250513090133": {
+            "id": "TestScorecardLayout-20250513090133",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250513090133.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250606030232": {
+            "id": "TestScorecardLayout-20250606030232",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250606030232.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250626030208": {
+            "id": "TestScorecardLayout-20250626030208",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250626030208.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250806210151": {
+            "id": "TestScorecardLayout-20250806210151",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250806210151.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250806212404": {
+            "id": "TestScorecardLayout-20250806212404",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250806212404.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20250813090155": {
+            "id": "TestScorecardLayout-20250813090155",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20250813090155.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20251015062452": {
+            "id": "TestScorecardLayout-20251015062452",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20251015062452.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20251022150251": {
+            "id": "TestScorecardLayout-20251022150251",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20251022150251.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260211065845": {
+            "id": "TestScorecardLayout-20260211065845",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260211065845.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260212090855": {
+            "id": "TestScorecardLayout-20260212090855",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260212090855.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260212150328": {
+            "id": "TestScorecardLayout-20260212150328",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260212150328.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260212181535": {
+            "id": "TestScorecardLayout-20260212181535",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260212181535.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260213090323": {
+            "id": "TestScorecardLayout-20260213090323",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260213090323.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260212210808": {
+            "id": "TestScorecardLayout-20260212210808",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260212210808.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260213150315": {
+            "id": "TestScorecardLayout-20260213150315",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260213150315.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260214090255": {
+            "id": "TestScorecardLayout-20260214090255",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260214090255.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260215030306": {
+            "id": "TestScorecardLayout-20260215030306",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260215030306.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260215133151": {
+            "id": "TestScorecardLayout-20260215133151",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260215133151.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260215210256": {
+            "id": "TestScorecardLayout-20260215210256",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260215210256.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260216150303": {
+            "id": "TestScorecardLayout-20260216150303",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260216150303.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260216210302": {
+            "id": "TestScorecardLayout-20260216210302",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260216210302.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260217090334": {
+            "id": "TestScorecardLayout-20260217090334",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260217090334.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260217150301": {
+            "id": "TestScorecardLayout-20260217150301",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260217150301.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260218030309": {
+            "id": "TestScorecardLayout-20260218030309",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260218030309.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260218090302": {
+            "id": "TestScorecardLayout-20260218090302",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260218090302.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260218210320": {
+            "id": "TestScorecardLayout-20260218210320",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260218210320.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260219150342": {
+            "id": "TestScorecardLayout-20260219150342",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260219150342.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260219210249": {
+            "id": "TestScorecardLayout-20260219210249",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260219210249.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260220030332": {
+            "id": "TestScorecardLayout-20260220030332",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260220030332.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260220053041": {
+            "id": "TestScorecardLayout-20260220053041",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260220053041.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260220150329": {
+            "id": "TestScorecardLayout-20260220150329",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260220150329.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260221030305": {
+            "id": "TestScorecardLayout-20260221030305",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260221030305.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260221150318": {
+            "id": "TestScorecardLayout-20260221150318",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260221150318.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260313091226": {
+            "id": "TestScorecardLayout-20260313091226",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260313091226.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260317183905": {
+            "id": "TestScorecardLayout-20260317183905",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260317183905.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260319210330": {
+            "id": "TestScorecardLayout-20260319210330",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260319210330.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260222090339": {
+            "id": "TestScorecardLayout-20260222090339",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260222090339.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260222150244": {
+            "id": "TestScorecardLayout-20260222150244",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260222150244.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260223085056": {
+            "id": "TestScorecardLayout-20260223085056",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260223085056.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260223210349": {
+            "id": "TestScorecardLayout-20260223210349",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260223210349.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260226024658": {
+            "id": "TestScorecardLayout-20260226024658",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260226024658.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260226082949": {
+            "id": "TestScorecardLayout-20260226082949",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260226082949.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260227013917": {
+            "id": "TestScorecardLayout-20260227013917",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260227013917.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260305030345": {
+            "id": "TestScorecardLayout-20260305030345",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260305030345.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260305092558": {
+            "id": "TestScorecardLayout-20260305092558",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260305092558.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260514091241": {
+            "id": "TestScorecardLayout-20260514091241",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260514091241.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260811091126": {
+            "id": "TestScorecardLayout-20260811091126",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260811091126.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
+                  }
+                ]
+              }
+            ]
+          },
+          "TestScorecardLayout-20260818091307": {
+            "id": "TestScorecardLayout-20260818091307",
+            "settings": [
+              {
+                "id": "syntheticscorecard.TestScorecardLayout-20260818091307.AB.Standard",
+                "primaryDataSource": null,
+                "dataSourceOverride": null,
+                "filters": [
+                  {
+                    "operator": "=",
+                    "column": "\n        REQUEST_TIME",
+                    "value": "#InDateRange#\n      "
+                  }
+                ]
+              }
+            ],
+            "tabs": [
+              {
+                "name": "Sanitized",
+                "displayName": "Main_Metrics",
+                "groups": [
+                  {
+                    "name": "Sanitized",
+                    "displayName": "Key Metrics",
+                    "metrics": null
                   }
                 ]
               }
@@ -289,6 +1914,472 @@
           }
         },
         "analysisTemplates": {
+          "ValidationFlowTestTemplate": {
+            "id": "ValidationFlowTestTemplate",
+            "description": "ValidationFlowTestTemplate",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 1440
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 4320
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 10080
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": null
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/segmentRelevance/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Cosmos.AB.Standard",
+            "computePipelineRuntimeConfig": null,
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "Interleaving.Offcycle": {
+            "id": "Interleaving.Offcycle",
+            "description": "Interleaving.Offcycle",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/searchDMProd/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Cosmos.AB.Standard",
+            "computePipelineRuntimeConfig": {
+              "compute": null,
+              "dataSource": "SyntheticCosmos"
+            },
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "MergeScorecardTemplate": {
+            "id": "MergeScorecardTemplate",
+            "description": "Synthetic Scorecard Template",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 480
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 600
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null,
+              "defaultJobProfileId": "3"
+            },
+            "layoutName": "Default",
+            "virtualCluster": null,
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "SyntheticScorecard.Default.AB.Standard",
+            "computePipelineRuntimeConfig": null,
+            "jobProfiles": [
+              {
+                "id": "1",
+                "displayName": "Profile 1",
+                "dataSourceId": "SyntheticBlob",
+                "computeId": "amesynapsetest",
+                "dataSourceParameterOverrides": null
+              },
+              {
+                "id": "2",
+                "displayName": "Profile 2",
+                "dataSourceId": "SyntheticBlob",
+                "computeId": "amesynapsetest",
+                "dataSourceParameterOverrides": null
+              }
+            ],
+            "compositeJobProfiles": [
+              {
+                "id": "3",
+                "displayName": "Merged Profile",
+                "jobProfileIds": [
+                  "1",
+                  "2"
+                ]
+              }
+            ]
+          },
+          "RetroAATemplate": {
+            "id": "RetroAATemplate",
+            "description": "Retro AA Template",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": null
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/searchDMProd/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.RetroAATemplate.AB.Standard",
+            "computePipelineRuntimeConfig": null,
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "SyntheticScorecardBatching": {
+            "id": "SyntheticScorecardBatching",
+            "description": "Synthetic Batching Scorecard Template",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": null,
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "SyntheticScorecard.Batching.AB.Standard",
+            "computePipelineRuntimeConfig": {
+              "compute": "amesynapsetest",
+              "dataSource": "SyntheticBlob"
+            },
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "SyntheticScorecardBlueshift": {
+            "id": "SyntheticScorecardBlueshift",
+            "description": "Synthetic Scorecard Blueshift",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null,
+              "defaultJobProfileId": "1"
+            },
+            "layoutName": "Default",
+            "virtualCluster": null,
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Blueshift.AB.Standard",
+            "computePipelineRuntimeConfig": null,
+            "jobProfiles": [
+              {
+                "id": "1",
+                "displayName": "Default Profile",
+                "dataSourceId": "SyntheticBlueshift",
+                "computeId": "ameblueshift",
+                "dataSourceParameterOverrides": null
+              }
+            ],
+            "compositeJobProfiles": []
+          },
+          "SyntheticScorecardCosmos": {
+            "id": "SyntheticScorecardCosmos",
+            "description": "Synthetic Scorecard Cosmos",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/searchDMProd/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Cosmos.AB.Standard",
+            "computePipelineRuntimeConfig": {
+              "compute": null,
+              "dataSource": "SyntheticCosmos"
+            },
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
           "SyntheticScorecardTemplate": {
             "id": "SyntheticScorecardTemplate",
             "description": "Synthetic Scorecard Template",
@@ -374,10 +2465,196 @@
             "metricCategories": [],
             "segmentBy": [],
             "datasourceOverrideName": null,
-            "forayProfileNameOverride": "syntheticscorecard.Default.AB.Standard",
+            "forayProfileNameOverride": "SyntheticScorecard.Default.AB.Standard",
             "computePipelineRuntimeConfig": {
               "compute": "amesynapsetest",
               "dataSource": "SyntheticBlob"
+            },
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "feiqiantestsyntheticscorecard": {
+            "id": "feiqiantestsyntheticscorecard",
+            "description": "feiqiantest",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 1440
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 4320
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/searchDMProd/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Cosmos.AB.Standard",
+            "computePipelineRuntimeConfig": {
+              "compute": null,
+              "dataSource": "SyntheticCosmos"
+            },
+            "jobProfiles": [],
+            "compositeJobProfiles": []
+          },
+          "feiqiantestsyntheticscorecard2": {
+            "id": "feiqiantestsyntheticscorecard2",
+            "description": "feiqiantest2",
+            "taskSchedule": {
+              "roundingRule": "Day",
+              "tasks": [
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 360
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 1440
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                },
+                {
+                  "state": null,
+                  "id": null,
+                  "analysisId": "00000000-0000-0000-0000-000000000000",
+                  "scorecardAvailableTime": null,
+                  "startTime": null,
+                  "endTime": null,
+                  "dateRangeUnit": {
+                    "roundingRule": "Day",
+                    "startOffset": 0,
+                    "duration": 4320
+                  },
+                  "analysisConfiguration": {
+                    "metricCategories": [],
+                    "segmentBy": []
+                  },
+                  "computeConfig": {
+                    "computePipelineRuntimeConfiguration": null
+                  },
+                  "experimentStepId": null,
+                  "experimentationGroupId": null,
+                  "eTag": null
+                }
+              ],
+              "isUTC": null
+            },
+            "layoutName": "Default",
+            "virtualCluster": "https://cosmos09.osdinfra.net/cosmos/searchDMProd/",
+            "dataSourceParameterOverrides": null,
+            "isParameterizationEnabled": false,
+            "metricCategories": [],
+            "segmentBy": [],
+            "datasourceOverrideName": null,
+            "forayProfileNameOverride": "syntheticscorecard.Cosmos.AB.Standard",
+            "computePipelineRuntimeConfig": {
+              "compute": null,
+              "dataSource": "SyntheticCosmos"
             },
             "jobProfiles": [],
             "compositeJobProfiles": []
@@ -391,9 +2668,9 @@
       "RequestMethod": "PUT",
       "RequestHeaders": {
         "Accept": "application/json",
-        "Content-Length": "4417",
+        "Content-Length": "4474",
         "Content-Type": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": {
         "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
@@ -615,9 +2892,11 @@
             "tabs": [
               {
                 "name": "Sanitized",
+                "displayName": "Main Metrics",
                 "groups": [
                   {
                     "name": "Sanitized",
+                    "displayName": "Key Metrics",
                     "metrics": [
                       "EventCount"
                     ]
@@ -634,32 +2913,32 @@
       "ResponseHeaders": {
         "api-supported-versions": "2021-11-01-preview, 2023-03-31-preview, 2023-09-30-preview",
         "Connection": "keep-alive",
-        "Content-Length": "229",
+        "Content-Length": "228",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:14 GMT",
+        "Date": "Wed, 04 Nov 2026 23:03:55 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "X-Content-Type-Options": [
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "e4cbb5da-0ddd-4706-9882-1c9e2413f9ce",
+        "x-ms-correlation-request-id": "090fe619-6bab-4c1b-99c7-9183aa9e880f",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "NotStarted",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -668,7 +2947,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:19 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:00 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -677,23 +2956,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "678e9083-915e-4efa-9e8c-c379cbc3bcbd",
+        "x-ms-correlation-request-id": "0040a6be-3a42-44f5-b710-9f28bc5326a5",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -702,7 +2981,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:24 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:05 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -711,23 +2990,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "903bd296-da36-42ec-a1f9-1ade3bc70b2d",
+        "x-ms-correlation-request-id": "3091679a-daec-43f5-bbee-edd167a7d86a",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -736,7 +3015,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:29 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:10 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -745,23 +3024,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "0d52eed0-9704-469c-9579-17ce7430762b",
+        "x-ms-correlation-request-id": "d4569a25-52c7-4fbf-8f94-bcff8cf29901",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -770,7 +3049,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:34 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:15 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -779,23 +3058,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "5c356990-0690-4fdd-86e9-3061daef9ea1",
+        "x-ms-correlation-request-id": "f3ed5a8b-c4dd-4c28-80f2-1e7da013f737",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -804,7 +3083,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:39 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:20 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -813,23 +3092,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "6671429b-f2f1-49c9-ae87-4a08c89f3128",
+        "x-ms-correlation-request-id": "3dc6c99f-4a0b-4497-b57e-f72fe4d02c24",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -838,7 +3117,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:45 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:26 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -847,23 +3126,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "172b658d-d903-4d59-9ab6-5f2e5f5a093a",
+        "x-ms-correlation-request-id": "883bb050-b054-4748-b30c-b0e5e0bfbcd9",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -872,7 +3151,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:50 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:31 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -881,23 +3160,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "bd43d624-a479-498b-82b7-66b8a88775d3",
+        "x-ms-correlation-request-id": "0c1da36b-e15d-4e85-8aa4-2d5a19b35479",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -906,7 +3185,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:20:56 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:36 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -915,23 +3194,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "9ff68f93-5ea7-4b9f-9114-e742f50b5b61",
+        "x-ms-correlation-request-id": "44ce2d76-d0b2-4748-acbf-ee4b5dcdbd89",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -940,7 +3219,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:01 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:41 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -949,23 +3228,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "0faeee69-a18f-4bae-87e5-dc3a283e6e4a",
+        "x-ms-correlation-request-id": "5231dc30-7015-418b-95e5-b91dc4e10c76",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -974,7 +3253,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:06 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:46 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -983,23 +3262,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "b8a114f3-9f30-4ec2-86e3-f8d8a3b9b577",
+        "x-ms-correlation-request-id": "0b9f13ab-68e5-428a-9bc2-73f5fd873c62",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1008,7 +3287,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:12 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:51 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1017,23 +3296,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "b51ec920-50e0-4255-b262-0610a30f77b3",
+        "x-ms-correlation-request-id": "a1729b21-205f-4590-b51f-e728e9fe313e",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1042,7 +3321,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:17 GMT",
+        "Date": "Wed, 04 Nov 2026 23:04:56 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1051,23 +3330,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "850dd836-fd92-4671-a51f-4dbd1677b624",
+        "x-ms-correlation-request-id": "34d75e2f-897b-42a7-b9d0-5420c7b46128",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1076,7 +3355,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:22 GMT",
+        "Date": "Wed, 04 Nov 2026 23:05:01 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1085,23 +3364,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "ad6762e6-c5f7-47a7-bc63-4b0d62bcff1f",
+        "x-ms-correlation-request-id": "1ed2cf87-05e8-478d-a5a4-6efc45469653",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1110,7 +3389,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:27 GMT",
+        "Date": "Wed, 04 Nov 2026 23:05:06 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1119,23 +3398,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "dcdf2e85-09aa-40ed-a972-3c7deecec836",
+        "x-ms-correlation-request-id": "198a8c19-622e-467a-a41f-80d2403807c8",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1144,7 +3423,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:32 GMT",
+        "Date": "Wed, 04 Nov 2026 23:05:11 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1153,23 +3432,23 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "d9beb3ea-b359-4bdf-8549-bcc81f1dc4fa",
+        "x-ms-correlation-request-id": "4a830a18-11e9-4990-a020-fff2ddab9d0f",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Running",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
     },
     {
-      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C32596e214896463b9fbd72890fbffe29?api-version=2023-03-31-preview",
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1178,7 +3457,7 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:37 GMT",
+        "Date": "Wed, 04 Nov 2026 23:05:17 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1187,13 +3466,115 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "87b66f20-ba28-4d9b-ba20-da43f73d577b",
+        "x-ms-correlation-request-id": "5ad22be2-6df1-4ad8-9c59-9199c420d2d9",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
-        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|32596e214896463b9fbd72890fbffe29",
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
+        "status": "Running",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
+        "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
+        "errorMessage": null
+      }
+    },
+    {
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept": "application/json",
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
+      },
+      "RequestBody": null,
+      "StatusCode": 200,
+      "ResponseHeaders": {
+        "api-supported-versions": "2021-11-01-preview, 2023-03-31-preview, 2023-09-30-preview",
+        "Connection": "keep-alive",
+        "Content-Encoding": "gzip",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Wed, 04 Nov 2026 23:05:22 GMT",
+        "Server": "Microsoft-IIS/10.0",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Transfer-Encoding": "chunked",
+        "Vary": "Accept-Encoding",
+        "X-Content-Type-Options": [
+          "nosniff",
+          "nosniff"
+        ],
+        "x-ms-correlation-request-id": "78612342-706a-441c-9d7a-a996f14a9df8",
+        "X-Powered-By": "ASP.NET"
+      },
+      "ResponseBody": {
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
+        "status": "Running",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
+        "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
+        "errorMessage": null
+      }
+    },
+    {
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept": "application/json",
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
+      },
+      "RequestBody": null,
+      "StatusCode": 200,
+      "ResponseHeaders": {
+        "api-supported-versions": "2021-11-01-preview, 2023-03-31-preview, 2023-09-30-preview",
+        "Connection": "keep-alive",
+        "Content-Encoding": "gzip",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Wed, 04 Nov 2026 23:05:27 GMT",
+        "Server": "Microsoft-IIS/10.0",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Transfer-Encoding": "chunked",
+        "Vary": "Accept-Encoding",
+        "X-Content-Type-Options": [
+          "nosniff",
+          "nosniff"
+        ],
+        "x-ms-correlation-request-id": "e2f7e806-5647-415a-99b1-29967d8eda45",
+        "X-Powered-By": "ASP.NET"
+      },
+      "ResponseBody": {
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
+        "status": "Running",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
+        "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
+        "errorMessage": null
+      }
+    },
+    {
+      "RequestUri": "https://Sanitized.azure.net/workspaces/00000000-0000-0000-0000-000000000000/metric-sets/update-status/MetricSdk582dbf78cac451efaff1397d29dba3b5%7C6766853cd11d43e6bf331b34bf6fee9c?api-version=2023-03-31-preview",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept": "application/json",
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
+      },
+      "RequestBody": null,
+      "StatusCode": 200,
+      "ResponseHeaders": {
+        "api-supported-versions": "2021-11-01-preview, 2023-03-31-preview, 2023-09-30-preview",
+        "Connection": "keep-alive",
+        "Content-Encoding": "gzip",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Wed, 04 Nov 2026 23:05:32 GMT",
+        "Server": "Microsoft-IIS/10.0",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Transfer-Encoding": "chunked",
+        "Vary": "Accept-Encoding",
+        "X-Content-Type-Options": [
+          "nosniff",
+          "nosniff"
+        ],
+        "x-ms-correlation-request-id": "4e5d532d-a49c-477d-94d6-d72830761bb5",
+        "X-Powered-By": "ASP.NET"
+      },
+      "ResponseBody": {
+        "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5|6766853cd11d43e6bf331b34bf6fee9c",
         "status": "Complete",
-        "timeStarted": "10/13/2026 11:20:14 PM +00:00",
+        "timeStarted": "11/4/2026 11:03:55 PM +00:00",
         "metricSetId": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "errorMessage": null
       }
@@ -1203,7 +3584,7 @@
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept": "application/json",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 200,
@@ -1212,8 +3593,8 @@
         "Connection": "keep-alive",
         "Content-Encoding": "gzip",
         "Content-Type": "application/json; charset=utf-8",
-        "Date": "Tue, 13 Oct 2026 23:21:38 GMT",
-        "ETag": "\"11639275304956632738\"",
+        "Date": "Wed, 04 Nov 2026 23:05:32 GMT",
+        "ETag": "\"11639294303167595999\"",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "Transfer-Encoding": "chunked",
@@ -1222,14 +3603,14 @@
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "68459de6-06de-4960-90a7-1ddf7b2e05cd",
+        "x-ms-correlation-request-id": "47197488-fdb6-40c0-ae9d-0fa9d8020e8a",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": {
         "id": "MetricSdk582dbf78cac451efaff1397d29dba3b5",
         "experimentationGroup": "cstprodmsit",
-        "versionId": "11639275304956632738",
-        "createdOn": "2026-10-13T23:21:35+00:00",
+        "versionId": "11639294303167595999",
+        "createdOn": "2026-11-04T23:05:17+00:00",
         "dataSourceId": "SyntheticBlob",
         "aggregationLevels": [
           {
@@ -1472,9 +3853,11 @@
             "tabs": [
               {
                 "name": "Sanitized",
+                "displayName": "Main Metrics",
                 "groups": [
                   {
                     "name": "Sanitized",
+                    "displayName": "Key Metrics",
                     "metrics": [
                       "EventCount"
                     ]
@@ -1494,21 +3877,21 @@
       "RequestHeaders": {
         "Accept": "*/*",
         "Content-Length": "0",
-        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.15 (Windows-11-10.0.26300-SP0)"
+        "User-Agent": "azsdk-python-analytics-experimentation/1.0.0b2 Python/3.13.17 (Windows-11-10.0.26300-SP0)"
       },
       "RequestBody": null,
       "StatusCode": 204,
       "ResponseHeaders": {
         "api-supported-versions": "2021-11-01-preview, 2023-03-31-preview, 2023-09-30-preview",
         "Connection": "keep-alive",
-        "Date": "Tue, 13 Oct 2026 23:21:38 GMT",
+        "Date": "Wed, 04 Nov 2026 23:05:33 GMT",
         "Server": "Microsoft-IIS/10.0",
         "Strict-Transport-Security": "max-age=31536000",
         "X-Content-Type-Options": [
           "nosniff",
           "nosniff"
         ],
-        "x-ms-correlation-request-id": "703bcb8d-5506-49c2-bed5-8295d653f146",
+        "x-ms-correlation-request-id": "1da4b514-269f-457b-a215-15cbee238037",
         "X-Powered-By": "ASP.NET"
       },
       "ResponseBody": null
