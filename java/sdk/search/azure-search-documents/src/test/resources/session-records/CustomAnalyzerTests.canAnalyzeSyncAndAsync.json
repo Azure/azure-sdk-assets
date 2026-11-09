@@ -1,19 +1,19 @@
 {
   "Entries": [
     {
-      "RequestUri": "https://REDACTED/indexes?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "4553",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:33:57 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:50:38 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
-        "name": "hotelscananalyzesyncandasync59c390875fcd094602ac4e",
+        "name": "hotelscananalyzesyncandasync31d37901cf03e3c79a3e45",
         "fields": [
           {
             "name": "HotelId",
@@ -240,9 +240,9 @@
             },
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 2.0,
                 "interpolation": "constant",
+                "boost": 2.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 4.0,
@@ -251,9 +251,9 @@
                 "type": "magnitude"
               },
               {
-                "fieldName": "Location",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Location",
                 "distance": {
                   "referencePointParameter": "Loc",
                   "boostingDistance": 5.0
@@ -261,9 +261,9 @@
                 "type": "distance"
               },
               {
-                "fieldName": "LastRenovationDate",
-                "boost": 1.1,
                 "interpolation": "logarithmic",
+                "boost": 1.1,
+                "fieldName": "LastRenovationDate",
                 "freshness": {
                   "boostingDuration": "P365D"
                 },
@@ -276,9 +276,9 @@
             "name": "ProfileTwo",
             "functions": [
               {
-                "fieldName": "Tags",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Tags",
                 "tag": {
                   "tagsParameter": "MyTags"
                 },
@@ -291,9 +291,9 @@
             "name": "ProfileThree",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.0,
                 "interpolation": "quadratic",
+                "boost": 3.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 0.0,
                   "boostingRangeEnd": 10.0,
@@ -308,9 +308,371 @@
             "name": "ProfileFour",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.25,
                 "interpolation": "constant",
+                "boost": 3.25,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 1.0,
+                  "boostingRangeEnd": 5.0,
+                  "constantBoostBeyondRange": false
+                },
+                "type": "magnitude"
+              }
+            ],
+            "functionAggregation": "firstMatching"
+          }
+        ],
+        "defaultScoringProfile": "MyProfile",
+        "corsOptions": {
+          "allowedOrigins": [
+            "http://tempuri.org",
+            "http://localhost:80"
+          ],
+          "maxAgeInSeconds": 60
+        },
+        "suggesters": [
+          {
+            "name": "FancySuggester",
+            "searchMode": "analyzingInfixMatching",
+            "sourceFields": [
+              "HotelName"
+            ]
+          }
+        ]
+      },
+      "StatusCode": 503,
+      "ResponseHeaders": {
+        "Content-Language": "en",
+        "Content-Length": "92",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Mon, 09 Nov 2026 19:50:48 GMT",
+        "elapsed-time": "7077",
+        "Preference-Applied": "odata.include-annotations=\"*\"",
+        "request-id": "74ddcfba-da96-4bd7-a34f-55c37b9d6f79",
+        "Strict-Transport-Security": [
+          "max-age=2592000",
+          "max-age=15724800; includeSubDomains"
+        ],
+        "throttle-reason": "rateLimitExceeded"
+      },
+      "ResponseBody": {
+        "error": {
+          "code": "",
+          "message": "You are sending too many requests. Please try again later."
+        }
+      }
+    },
+    {
+      "RequestUri": "https://REDACTED/indexes?api-version=2026-11-01-preview",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept": "application/json;odata.metadata=minimal",
+        "Authorization": "Sanitized",
+        "Content-Length": "4553",
+        "Content-Type": "application/json",
+        "Date": "Mon, 09 Nov 2026 19:51:48 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
+        "x-ms-client-request-id": "Sanitized"
+      },
+      "RequestBody": {
+        "name": "hotelscananalyzesyncandasync31d37901cf03e3c79a3e45",
+        "fields": [
+          {
+            "name": "HotelId",
+            "type": "Edm.String",
+            "key": true,
+            "searchable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "HotelName",
+            "type": "Edm.String",
+            "searchable": true,
+            "filterable": true,
+            "sortable": true
+          },
+          {
+            "name": "Description",
+            "type": "Edm.String",
+            "searchable": true,
+            "analyzer": "en.lucene"
+          },
+          {
+            "name": "DescriptionFr",
+            "type": "Edm.String",
+            "searchable": true,
+            "analyzer": "fr.lucene"
+          },
+          {
+            "name": "Description_Custom",
+            "type": "Edm.String",
+            "searchable": true,
+            "searchAnalyzer": "stop",
+            "indexAnalyzer": "stop"
+          },
+          {
+            "name": "Category",
+            "type": "Edm.String",
+            "searchable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Tags",
+            "type": "Collection(Edm.String)",
+            "retrievable": true,
+            "searchable": true,
+            "filterable": true,
+            "facetable": true
+          },
+          {
+            "name": "ParkingIncluded",
+            "type": "Edm.Boolean",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "SmokingAllowed",
+            "type": "Edm.Boolean",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "LastRenovationDate",
+            "type": "Edm.DateTimeOffset",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Rating",
+            "type": "Edm.Int32",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Address",
+            "type": "Edm.ComplexType",
+            "fields": [
+              {
+                "name": "StreetAddress",
+                "type": "Edm.String",
+                "searchable": true
+              },
+              {
+                "name": "City",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "StateProvince",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "Country",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "PostalCode",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              }
+            ]
+          },
+          {
+            "name": "Location",
+            "type": "Edm.GeographyPoint",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true
+          },
+          {
+            "name": "Rooms",
+            "type": "Collection(Edm.ComplexType)",
+            "fields": [
+              {
+                "name": "Description",
+                "type": "Edm.String",
+                "searchable": true,
+                "analyzer": "en.lucene"
+              },
+              {
+                "name": "DescriptionFr",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "analyzer": "fr.lucene"
+              },
+              {
+                "name": "Type",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "BaseRate",
+                "type": "Edm.Double",
+                "key": false,
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "BedOptions",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "SleepsCount",
+                "type": "Edm.Int32",
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "SmokingAllowed",
+                "type": "Edm.Boolean",
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "Tags",
+                "type": "Collection(Edm.String)",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              }
+            ]
+          },
+          {
+            "name": "TotalGuests",
+            "type": "Edm.Int64",
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "ProfitMargin",
+            "type": "Edm.Double"
+          }
+        ],
+        "scoringProfiles": [
+          {
+            "name": "MyProfile",
+            "text": {
+              "weights": {
+                "Description": 1.5,
+                "Category": 2.0
+              }
+            },
+            "functions": [
+              {
+                "interpolation": "constant",
+                "boost": 2.0,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 1.0,
+                  "boostingRangeEnd": 4.0,
+                  "constantBoostBeyondRange": true
+                },
+                "type": "magnitude"
+              },
+              {
+                "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Location",
+                "distance": {
+                  "referencePointParameter": "Loc",
+                  "boostingDistance": 5.0
+                },
+                "type": "distance"
+              },
+              {
+                "interpolation": "logarithmic",
+                "boost": 1.1,
+                "fieldName": "LastRenovationDate",
+                "freshness": {
+                  "boostingDuration": "P365D"
+                },
+                "type": "freshness"
+              }
+            ],
+            "functionAggregation": "average"
+          },
+          {
+            "name": "ProfileTwo",
+            "functions": [
+              {
+                "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Tags",
+                "tag": {
+                  "tagsParameter": "MyTags"
+                },
+                "type": "tag"
+              }
+            ],
+            "functionAggregation": "maximum"
+          },
+          {
+            "name": "ProfileThree",
+            "functions": [
+              {
+                "interpolation": "quadratic",
+                "boost": 3.0,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 0.0,
+                  "boostingRangeEnd": 10.0,
+                  "constantBoostBeyondRange": false
+                },
+                "type": "magnitude"
+              }
+            ],
+            "functionAggregation": "minimum"
+          },
+          {
+            "name": "ProfileFour",
+            "functions": [
+              {
+                "interpolation": "constant",
+                "boost": 3.25,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 5.0,
@@ -343,13 +705,13 @@
       "StatusCode": 201,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:12 GMT",
-        "elapsed-time": "3929",
-        "ETag": "\"0x8DEFF9144C87819\"",
+        "Date": "Mon, 09 Nov 2026 19:51:55 GMT",
+        "elapsed-time": "7524",
+        "ETag": "\"0x8DF3E9AE8A8721E\"",
         "Location": "https://REDACTED.com",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "7633e7ef-a648-48ae-8ff3-5e158a223e05",
+        "request-id": "74ddcfba-da96-4bd7-a34f-55c37b9d6f79",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -357,9 +719,9 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#indexes/$entity",
-        "@odata.etag": "\"0x8DEFF9144C87819\"",
-        "name": "hotelscananalyzesyncandasync59c390875fcd094602ac4e",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#indexes/$entity",
+        "@odata.etag": "\"0x8DF3E9AE8A8721E\"",
+        "name": "hotelscananalyzesyncandasync31d37901cf03e3c79a3e45",
         "description": null,
         "defaultScoringProfile": "MyProfile",
         "permissionFilterOption": null,
@@ -381,12 +743,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -405,12 +769,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -429,12 +795,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -453,12 +821,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -477,12 +847,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -501,12 +873,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -525,12 +899,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -549,12 +925,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -573,12 +951,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -597,12 +977,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -621,12 +1003,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -649,12 +1033,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -673,12 +1059,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -697,12 +1085,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -721,12 +1111,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -745,12 +1137,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -771,12 +1165,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -799,12 +1195,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -823,12 +1221,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -847,12 +1247,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -871,12 +1273,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -895,12 +1299,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -919,12 +1325,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -943,12 +1351,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -967,12 +1377,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -993,12 +1405,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1017,12 +1431,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           }
         ],
@@ -1169,19 +1585,20 @@
         },
         "semantic": null,
         "vectorSearch": null,
-        "sharePointConnectorAppRegistration": null
+        "sharePointConnectorAppRegistration": null,
+        "oneLakeSecuritySource": null
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync59c390875fcd094602ac4e')/search.analyze?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')/search.analyze?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "42",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:34:12 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:56 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
@@ -1191,11 +1608,11 @@
       "StatusCode": 200,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:12 GMT",
-        "elapsed-time": "93",
+        "Date": "Mon, 09 Nov 2026 19:51:55 GMT",
+        "elapsed-time": "82",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "a8878ad9-337c-4056-a17e-c76c5f8d4513",
+        "request-id": "6685503c-b2f2-47a4-b73c-662258d5f7c8",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1203,7 +1620,7 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#Microsoft.Azure.Search.V2026_08_01_Preview.AnalyzeResult",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#Microsoft.Azure.Search.V2026_11_01_Preview.AnalyzeResult",
         "tokens": [
           {
             "token": "One",
@@ -1221,15 +1638,15 @@
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync59c390875fcd094602ac4e')/search.analyze?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')/search.analyze?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "42",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:34:12 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:56 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
@@ -1239,11 +1656,11 @@
       "StatusCode": 200,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "elapsed-time": "5",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
+        "elapsed-time": "11",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "14f5dd2c-854b-456f-9576-92b0ad7a91a8",
+        "request-id": "b8c1920c-3c25-42e6-a1ca-df22ddd24064",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1251,7 +1668,7 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#Microsoft.Azure.Search.V2026_08_01_Preview.AnalyzeResult",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#Microsoft.Azure.Search.V2026_11_01_Preview.AnalyzeResult",
         "tokens": [
           {
             "token": "One",
@@ -1269,15 +1686,15 @@
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync59c390875fcd094602ac4e')/search.analyze?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')/search.analyze?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "107",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
@@ -1293,11 +1710,11 @@
       "StatusCode": 200,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "elapsed-time": "19",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
+        "elapsed-time": "28",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "85089456-9271-40d4-8911-beebc636f845",
+        "request-id": "c6d52674-1635-4e72-b7ef-f9962e80a9f4",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1305,7 +1722,7 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#Microsoft.Azure.Search.V2026_08_01_Preview.AnalyzeResult",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#Microsoft.Azure.Search.V2026_11_01_Preview.AnalyzeResult",
         "tokens": [
           {
             "token": "One",
@@ -1317,15 +1734,15 @@
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync59c390875fcd094602ac4e')/search.analyze?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')/search.analyze?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "107",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
@@ -1341,11 +1758,11 @@
       "StatusCode": 200,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
         "elapsed-time": "7",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "4636ee4e-a77c-4cc4-ba6e-502b84139cc9",
+        "request-id": "2b5f7e36-0365-47b8-93ff-95f5a1818aee",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1353,7 +1770,7 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#Microsoft.Azure.Search.V2026_08_01_Preview.AnalyzeResult",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#Microsoft.Azure.Search.V2026_11_01_Preview.AnalyzeResult",
         "tokens": [
           {
             "token": "One",
@@ -1365,23 +1782,57 @@
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync59c390875fcd094602ac4e')?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')?api-version=2026-11-01-preview",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "0",
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:58 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
+        "x-ms-client-request-id": "Sanitized"
+      },
+      "RequestBody": null,
+      "StatusCode": 503,
+      "ResponseHeaders": {
+        "Content-Language": "en",
+        "Content-Length": "92",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Mon, 09 Nov 2026 19:51:57 GMT",
+        "elapsed-time": "547",
+        "Preference-Applied": "odata.include-annotations=\"*\"",
+        "request-id": "1c4715e4-1398-4359-8654-42a012cc3528",
+        "Strict-Transport-Security": [
+          "max-age=2592000",
+          "max-age=15724800; includeSubDomains"
+        ],
+        "throttle-reason": "rateLimitExceeded"
+      },
+      "ResponseBody": {
+        "error": {
+          "code": "",
+          "message": "You are sending too many requests. Please try again later."
+        }
+      }
+    },
+    {
+      "RequestUri": "https://REDACTED/indexes('hotelscananalyzesyncandasync31d37901cf03e3c79a3e45')?api-version=2026-11-01-preview",
+      "RequestMethod": "DELETE",
+      "RequestHeaders": {
+        "Accept": "application/json;odata.metadata=minimal",
+        "Authorization": "Sanitized",
+        "Content-Length": "0",
+        "Date": "Mon, 09 Nov 2026 19:52:58 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": null,
       "StatusCode": 204,
       "ResponseHeaders": {
-        "Date": "Fri, 21 Aug 2026 14:34:15 GMT",
-        "elapsed-time": "198",
+        "Date": "Mon, 09 Nov 2026 19:52:58 GMT",
+        "elapsed-time": "402",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "34f7c1fa-3d38-48c8-acbc-da04d5b98e44",
+        "request-id": "1c4715e4-1398-4359-8654-42a012cc3528",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1391,6 +1842,6 @@
     }
   ],
   "Variables": {
-    "0": "hotelscananalyzesyncandasync59c390875fcd094602ac4e"
+    "0": "hotelscananalyzesyncandasync31d37901cf03e3c79a3e45"
   }
 }

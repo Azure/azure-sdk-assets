@@ -1,19 +1,19 @@
 {
   "Entries": [
     {
-      "RequestUri": "https://REDACTED/indexes?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes?api-version=2026-11-01-preview",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "4643",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:33:57 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:50:36 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
-        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1",
+        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5",
         "fields": [
           {
             "name": "HotelId",
@@ -240,9 +240,9 @@
             },
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 2.0,
                 "interpolation": "constant",
+                "boost": 2.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 4.0,
@@ -251,9 +251,9 @@
                 "type": "magnitude"
               },
               {
-                "fieldName": "Location",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Location",
                 "distance": {
                   "referencePointParameter": "Loc",
                   "boostingDistance": 5.0
@@ -261,9 +261,9 @@
                 "type": "distance"
               },
               {
-                "fieldName": "LastRenovationDate",
-                "boost": 1.1,
                 "interpolation": "logarithmic",
+                "boost": 1.1,
+                "fieldName": "LastRenovationDate",
                 "freshness": {
                   "boostingDuration": "P365D"
                 },
@@ -276,9 +276,9 @@
             "name": "ProfileTwo",
             "functions": [
               {
-                "fieldName": "Tags",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Tags",
                 "tag": {
                   "tagsParameter": "MyTags"
                 },
@@ -291,9 +291,9 @@
             "name": "ProfileThree",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.0,
                 "interpolation": "quadratic",
+                "boost": 3.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 0.0,
                   "boostingRangeEnd": 10.0,
@@ -308,9 +308,377 @@
             "name": "ProfileFour",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.25,
                 "interpolation": "constant",
+                "boost": 3.25,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 1.0,
+                  "boostingRangeEnd": 5.0,
+                  "constantBoostBeyondRange": false
+                },
+                "type": "magnitude"
+              }
+            ],
+            "functionAggregation": "firstMatching"
+          }
+        ],
+        "defaultScoringProfile": "MyProfile",
+        "corsOptions": {
+          "allowedOrigins": [
+            "http://tempuri.org",
+            "http://localhost:80"
+          ],
+          "maxAgeInSeconds": 60
+        },
+        "suggesters": [
+          {
+            "name": "FancySuggester",
+            "searchMode": "analyzingInfixMatching",
+            "sourceFields": [
+              "HotelName"
+            ]
+          }
+        ],
+        "analyzers": [
+          {
+            "name": "a1",
+            "@odata.type": "#Microsoft.Azure.Search.StopAnalyzer"
+          }
+        ]
+      },
+      "StatusCode": 503,
+      "ResponseHeaders": {
+        "Content-Language": "en",
+        "Content-Length": "92",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Mon, 09 Nov 2026 19:50:46 GMT",
+        "elapsed-time": "9309",
+        "Preference-Applied": "odata.include-annotations=\"*\"",
+        "request-id": "c8f83685-c67a-42ea-93f9-bad5bbcdac36",
+        "Strict-Transport-Security": [
+          "max-age=2592000",
+          "max-age=15724800; includeSubDomains"
+        ],
+        "throttle-reason": "rateLimitExceeded"
+      },
+      "ResponseBody": {
+        "error": {
+          "code": "",
+          "message": "You are sending too many requests. Please try again later."
+        }
+      }
+    },
+    {
+      "RequestUri": "https://REDACTED/indexes?api-version=2026-11-01-preview",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept": "application/json;odata.metadata=minimal",
+        "Authorization": "Sanitized",
+        "Content-Length": "4643",
+        "Content-Type": "application/json",
+        "Date": "Mon, 09 Nov 2026 19:51:47 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
+        "x-ms-client-request-id": "Sanitized"
+      },
+      "RequestBody": {
+        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5",
+        "fields": [
+          {
+            "name": "HotelId",
+            "type": "Edm.String",
+            "key": true,
+            "searchable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "HotelName",
+            "type": "Edm.String",
+            "searchable": true,
+            "filterable": true,
+            "sortable": true
+          },
+          {
+            "name": "Description",
+            "type": "Edm.String",
+            "searchable": true,
+            "analyzer": "en.lucene"
+          },
+          {
+            "name": "DescriptionFr",
+            "type": "Edm.String",
+            "searchable": true,
+            "analyzer": "fr.lucene"
+          },
+          {
+            "name": "Description_Custom",
+            "type": "Edm.String",
+            "searchable": true,
+            "searchAnalyzer": "stop",
+            "indexAnalyzer": "stop"
+          },
+          {
+            "name": "Category",
+            "type": "Edm.String",
+            "searchable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Tags",
+            "type": "Collection(Edm.String)",
+            "retrievable": true,
+            "searchable": true,
+            "filterable": true,
+            "facetable": true
+          },
+          {
+            "name": "ParkingIncluded",
+            "type": "Edm.Boolean",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "SmokingAllowed",
+            "type": "Edm.Boolean",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "LastRenovationDate",
+            "type": "Edm.DateTimeOffset",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Rating",
+            "type": "Edm.Int32",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "Address",
+            "type": "Edm.ComplexType",
+            "fields": [
+              {
+                "name": "StreetAddress",
+                "type": "Edm.String",
+                "searchable": true
+              },
+              {
+                "name": "City",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "StateProvince",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "Country",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              },
+              {
+                "name": "PostalCode",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "sortable": true,
+                "facetable": true
+              }
+            ]
+          },
+          {
+            "name": "Location",
+            "type": "Edm.GeographyPoint",
+            "retrievable": true,
+            "filterable": true,
+            "sortable": true
+          },
+          {
+            "name": "Rooms",
+            "type": "Collection(Edm.ComplexType)",
+            "fields": [
+              {
+                "name": "Description",
+                "type": "Edm.String",
+                "searchable": true,
+                "analyzer": "en.lucene"
+              },
+              {
+                "name": "DescriptionFr",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "analyzer": "fr.lucene"
+              },
+              {
+                "name": "Type",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "BaseRate",
+                "type": "Edm.Double",
+                "key": false,
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "BedOptions",
+                "type": "Edm.String",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "SleepsCount",
+                "type": "Edm.Int32",
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "SmokingAllowed",
+                "type": "Edm.Boolean",
+                "retrievable": true,
+                "filterable": true,
+                "facetable": true
+              },
+              {
+                "name": "Tags",
+                "type": "Collection(Edm.String)",
+                "retrievable": true,
+                "searchable": true,
+                "filterable": true,
+                "facetable": true
+              }
+            ]
+          },
+          {
+            "name": "TotalGuests",
+            "type": "Edm.Int64",
+            "filterable": true,
+            "sortable": true,
+            "facetable": true
+          },
+          {
+            "name": "ProfitMargin",
+            "type": "Edm.Double"
+          }
+        ],
+        "scoringProfiles": [
+          {
+            "name": "MyProfile",
+            "text": {
+              "weights": {
+                "Description": 1.5,
+                "Category": 2.0
+              }
+            },
+            "functions": [
+              {
+                "interpolation": "constant",
+                "boost": 2.0,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 1.0,
+                  "boostingRangeEnd": 4.0,
+                  "constantBoostBeyondRange": true
+                },
+                "type": "magnitude"
+              },
+              {
+                "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Location",
+                "distance": {
+                  "referencePointParameter": "Loc",
+                  "boostingDistance": 5.0
+                },
+                "type": "distance"
+              },
+              {
+                "interpolation": "logarithmic",
+                "boost": 1.1,
+                "fieldName": "LastRenovationDate",
+                "freshness": {
+                  "boostingDuration": "P365D"
+                },
+                "type": "freshness"
+              }
+            ],
+            "functionAggregation": "average"
+          },
+          {
+            "name": "ProfileTwo",
+            "functions": [
+              {
+                "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Tags",
+                "tag": {
+                  "tagsParameter": "MyTags"
+                },
+                "type": "tag"
+              }
+            ],
+            "functionAggregation": "maximum"
+          },
+          {
+            "name": "ProfileThree",
+            "functions": [
+              {
+                "interpolation": "quadratic",
+                "boost": 3.0,
+                "fieldName": "Rating",
+                "magnitude": {
+                  "boostingRangeStart": 0.0,
+                  "boostingRangeEnd": 10.0,
+                  "constantBoostBeyondRange": false
+                },
+                "type": "magnitude"
+              }
+            ],
+            "functionAggregation": "minimum"
+          },
+          {
+            "name": "ProfileFour",
+            "functions": [
+              {
+                "interpolation": "constant",
+                "boost": 3.25,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 5.0,
@@ -349,13 +717,13 @@
       "StatusCode": 201,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:10 GMT",
-        "elapsed-time": "2556",
-        "ETag": "\"0x8DEFF9143F9B735\"",
+        "Date": "Mon, 09 Nov 2026 19:51:49 GMT",
+        "elapsed-time": "1684",
+        "ETag": "\"0x8DF3E9AE4BC31D7\"",
         "Location": "https://REDACTED.com",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "4012a0cd-0cd8-4f20-85f6-839acf775978",
+        "request-id": "c8f83685-c67a-42ea-93f9-bad5bbcdac36",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -363,9 +731,9 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#indexes/$entity",
-        "@odata.etag": "\"0x8DEFF9143F9B735\"",
-        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#indexes/$entity",
+        "@odata.etag": "\"0x8DF3E9AE4BC31D7\"",
+        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5",
         "description": null,
         "defaultScoringProfile": "MyProfile",
         "permissionFilterOption": null,
@@ -387,12 +755,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -411,12 +781,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -435,12 +807,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -459,12 +833,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -483,12 +859,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -507,12 +885,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -531,12 +911,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -555,12 +937,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -579,12 +963,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -603,12 +989,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -627,12 +1015,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -655,12 +1045,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -679,12 +1071,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -703,12 +1097,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -727,12 +1123,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -751,12 +1149,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -777,12 +1177,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -805,12 +1207,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -829,12 +1233,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -853,12 +1259,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -877,12 +1285,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -901,12 +1311,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -925,12 +1337,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -949,12 +1363,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -973,12 +1389,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -999,12 +1417,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1023,12 +1443,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           }
         ],
@@ -1181,24 +1603,25 @@
         },
         "semantic": null,
         "vectorSearch": null,
-        "sharePointConnectorAppRegistration": null
+        "sharePointConnectorAppRegistration": null,
+        "oneLakeSecuritySource": null
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1')?api-version=2026-08-01-preview&allowIndexDowntime=true",
+      "RequestUri": "https://REDACTED/indexes('hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5')?api-version=2026-11-01-preview&allowIndexDowntime=true",
       "RequestMethod": "PUT",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "4710",
         "Content-Type": "application/json",
-        "Date": "Fri, 21 Aug 2026 14:34:10 GMT",
+        "Date": "Mon, 09 Nov 2026 19:51:49 GMT",
         "Prefer": "return=representation",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": {
-        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1",
+        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5",
         "fields": [
           {
             "name": "HotelId",
@@ -1425,9 +1848,9 @@
             },
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 2.0,
                 "interpolation": "constant",
+                "boost": 2.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 4.0,
@@ -1436,9 +1859,9 @@
                 "type": "magnitude"
               },
               {
-                "fieldName": "Location",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Location",
                 "distance": {
                   "referencePointParameter": "Loc",
                   "boostingDistance": 5.0
@@ -1446,9 +1869,9 @@
                 "type": "distance"
               },
               {
-                "fieldName": "LastRenovationDate",
-                "boost": 1.1,
                 "interpolation": "logarithmic",
+                "boost": 1.1,
+                "fieldName": "LastRenovationDate",
                 "freshness": {
                   "boostingDuration": "P365D"
                 },
@@ -1461,9 +1884,9 @@
             "name": "ProfileTwo",
             "functions": [
               {
-                "fieldName": "Tags",
-                "boost": 1.5,
                 "interpolation": "linear",
+                "boost": 1.5,
+                "fieldName": "Tags",
                 "tag": {
                   "tagsParameter": "MyTags"
                 },
@@ -1476,9 +1899,9 @@
             "name": "ProfileThree",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.0,
                 "interpolation": "quadratic",
+                "boost": 3.0,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 0.0,
                   "boostingRangeEnd": 10.0,
@@ -1493,9 +1916,9 @@
             "name": "ProfileFour",
             "functions": [
               {
-                "fieldName": "Rating",
-                "boost": 3.25,
                 "interpolation": "constant",
+                "boost": 3.25,
+                "fieldName": "Rating",
                 "magnitude": {
                   "boostingRangeStart": 1.0,
                   "boostingRangeEnd": 5.0,
@@ -1538,12 +1961,12 @@
       "StatusCode": 200,
       "ResponseHeaders": {
         "Content-Type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "Date": "Fri, 21 Aug 2026 14:34:13 GMT",
-        "elapsed-time": "2506",
-        "ETag": "\"0x8DEFF91457E90A8\"",
+        "Date": "Mon, 09 Nov 2026 19:51:54 GMT",
+        "elapsed-time": "5252",
+        "ETag": "\"0x8DF3E9AE7E6AA2A\"",
         "OData-Version": "4.0",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "96353474-9e7a-4d42-9327-37a5b0ad785b",
+        "request-id": "1c7aacf8-cafc-4d64-92b1-5b7c824edef1",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -1551,9 +1974,9 @@
         "Transfer-Encoding": "chunked"
       },
       "ResponseBody": {
-        "@odata.context": "https://sdk-test-searchservice2.search.windows.net/$metadata#indexes/$entity",
-        "@odata.etag": "\"0x8DEFF91457E90A8\"",
-        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1",
+        "@odata.context": "https://hillarykhuu-basic-ppe.search-ppe.windows-int.net/$metadata#indexes/$entity",
+        "@odata.etag": "\"0x8DF3E9AE7E6AA2A\"",
+        "name": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5",
         "description": null,
         "defaultScoringProfile": "MyProfile",
         "permissionFilterOption": null,
@@ -1575,12 +1998,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1599,12 +2024,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1623,12 +2050,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1647,12 +2076,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1671,12 +2102,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1695,12 +2128,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1719,12 +2154,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1743,12 +2180,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1767,12 +2206,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1791,12 +2232,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1815,12 +2258,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1843,12 +2288,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -1867,12 +2314,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -1891,12 +2340,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -1915,12 +2366,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -1939,12 +2392,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -1965,12 +2420,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -1993,12 +2450,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2017,12 +2476,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2041,12 +2502,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2065,12 +2528,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2089,12 +2554,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2113,12 +2580,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2137,12 +2606,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               },
               {
@@ -2161,12 +2632,14 @@
                 "normalizer": null,
                 "dimensions": null,
                 "vectorSearchProfile": null,
+                "topicGraphProfile": null,
                 "vectorEncoding": null,
                 "permissionFilter": null,
                 "sensitivityLabelId": null,
                 "sensitivityLabelName": null,
                 "sourceDocumentId": null,
                 "sharepointSiteUrl": null,
+                "organizationAccessExpiration": null,
                 "synonymMaps": []
               }
             ]
@@ -2187,12 +2660,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           },
           {
@@ -2211,12 +2686,14 @@
             "normalizer": null,
             "dimensions": null,
             "vectorSearchProfile": null,
+            "topicGraphProfile": null,
             "vectorEncoding": null,
             "permissionFilter": null,
             "sensitivityLabelId": null,
             "sensitivityLabelName": null,
             "sourceDocumentId": null,
             "sharepointSiteUrl": null,
+            "organizationAccessExpiration": null,
             "synonymMaps": []
           }
         ],
@@ -2374,27 +2851,28 @@
         },
         "semantic": null,
         "vectorSearch": null,
-        "sharePointConnectorAppRegistration": null
+        "sharePointConnectorAppRegistration": null,
+        "oneLakeSecuritySource": null
       }
     },
     {
-      "RequestUri": "https://REDACTED/indexes('hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1')?api-version=2026-08-01-preview",
+      "RequestUri": "https://REDACTED/indexes('hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5')?api-version=2026-11-01-preview",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept": "application/json;odata.metadata=minimal",
         "Authorization": "Sanitized",
         "Content-Length": "0",
-        "Date": "Fri, 21 Aug 2026 14:34:13 GMT",
-        "User-Agent": "azsdk-java-azure-search-documents/12.1.0-beta.2 (21.0.8; Windows 11; 10.0)",
+        "Date": "Mon, 09 Nov 2026 19:51:54 GMT",
+        "User-Agent": "azsdk-java-azure-search-documents/12.3.0-beta.1 (21.0.13.0.2; Windows 11; 10.0)",
         "x-ms-client-request-id": "Sanitized"
       },
       "RequestBody": null,
       "StatusCode": 204,
       "ResponseHeaders": {
-        "Date": "Fri, 21 Aug 2026 14:34:13 GMT",
-        "elapsed-time": "215",
+        "Date": "Mon, 09 Nov 2026 19:51:55 GMT",
+        "elapsed-time": "1304",
         "Preference-Applied": "odata.include-annotations=\"*\"",
-        "request-id": "c5d74bc3-58aa-4bd4-b695-7d6543f89b69",
+        "request-id": "8cb03905-efe5-4ac8-9372-f82ad8f54e15",
         "Strict-Transport-Security": [
           "max-age=2592000",
           "max-age=15724800; includeSubDomains"
@@ -2404,6 +2882,6 @@
     }
   ],
   "Variables": {
-    "0": "hotelscanaddcustomanalyzerwithindexdowntimesynca7b2171688b1"
+    "0": "hotelscanaddcustomanalyzerwithindexdowntimesynce6128108eec5"
   }
 }
